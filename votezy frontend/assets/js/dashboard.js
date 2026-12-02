@@ -37,10 +37,10 @@ async function loadDashboard() {
             await winnerResponse.json();
 
         document.getElementById("winnerName").innerText =
-            winner.winnerName;
+            (Number(winner.votes) > 0 ? (winner.winnerName || "-") : "No votes cast yet");
 
         document.getElementById("winnerParty").innerText =
-            winner.winnerParty;
+            (Number(winner.votes) > 0 ? (winner.winnerParty || "") : "");
 
         document.getElementById("winnerVotes").innerText =
             winner.votes;
