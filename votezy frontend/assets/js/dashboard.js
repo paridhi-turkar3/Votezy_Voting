@@ -1,3 +1,9 @@
+if(localStorage.getItem("loggedIn")!=="true"){
+
+    window.location.href="login.html";
+
+}
+
 const API_URL = "http://localhost:8080/api";
 
 async function loadDashboard() {
@@ -153,3 +159,46 @@ async function loadCandidateList() {
 loadDashboard();
 loadVoteDistribution();
 loadCandidateList();
+
+async function resetElection() {
+
+    const confirmReset =
+        confirm(
+            "Are you sure? This will delete all election data."
+        );
+
+    if (!confirmReset) return;
+
+    try {
+
+        const response =
+            await fetch(
+                `${API_URL}/dashboard/reset`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+        const message =
+            await response.text();
+
+        alert(message);
+
+        location.reload();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Reset failed!");
+
+    }
+
+    function logout(){
+
+    localStorage.removeItem("loggedIn");
+
+    window.location.href = "login.html";
+
+}
+}

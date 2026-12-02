@@ -188,3 +188,36 @@ http://127.0.0.1:5501
 <p align="center">
   Made with ❤️ using Spring Boot, Oracle XE & JavaScript
 </p>
+
+## Role-Based Authentication Upgrade
+
+Votezy now supports three independent user roles:
+
+### Admin
+- Manage voters and candidates
+- Approve registered accounts
+- Monitor election statistics
+- Declare results and reset elections
+
+### Voter
+- Register and log in securely
+- View available candidates
+- Cast a vote using authenticated identity
+- Duplicate vote prevention
+
+### Candidate
+- Register with personal and party details
+- Obtain administrator approval
+- Access a dedicated candidate dashboard
+
+### Security Features
+- Spring Security
+- JWT authentication
+- BCrypt password hashing
+- Role-based access control
+- Environment-based database credentials
+
+### Required Environment Variables
+- DB_PASSWORD
+- VOTEZY_JWT_SECRET (Base64-encoded secret of at least 32 bytes)
+

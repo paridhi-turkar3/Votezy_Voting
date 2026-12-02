@@ -8,7 +8,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/voters")
-@CrossOrigin(origins = "*")
 public class VoterController {
 
     private final VoterRepository voterRepository;

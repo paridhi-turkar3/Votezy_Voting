@@ -1,0 +1,3 @@
+const form=document.getElementById('registration'),role=document.getElementById('role'),party=document.getElementById('party'),message=document.getElementById('message');
+role.onchange=()=>{document.getElementById('partyField').hidden=role.value!=='CANDIDATE';party.required=role.value==='CANDIDATE'};
+form.onsubmit=async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;try{const body={};for(const id of ['role','name','email','password','party'])body[id]=document.getElementById(id).value;const result=await Votezy.request('/api/auth/register',{method:'POST',body:JSON.stringify(body)});message.textContent=result.message;form.reset();role.onchange()}catch(e){message.textContent=e.message}finally{btn.disabled=false}};

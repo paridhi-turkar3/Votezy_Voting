@@ -1,0 +1,4 @@
+Votezy.clear();
+const form=document.getElementById('loginForm'),role=document.getElementById('role'),identity=document.getElementById('identity'),message=document.getElementById('message');
+role.addEventListener('change',()=>{const admin=role.value==='ADMIN';document.getElementById('identityLabel').textContent=admin?'Username':'Email';identity.type=admin?'text':'email';});
+form.addEventListener('submit',async e=>{e.preventDefault();const btn=form.querySelector('button');btn.disabled=true;message.textContent='Signing in...';try{const data=await Votezy.request('/api/auth/login',{method:'POST',body:JSON.stringify({role:role.value,[role.value==='ADMIN'?'username':'email']:identity.value.trim(),password:document.getElementById('password').value})});Votezy.save(data);location.href=({ADMIN:'dashboard.html',VOTER:'voter-dashboard.html',CANDIDATE:'candidate-dashboard.html'})[data.role]||'login.html'}catch(e){message.textContent=e.message}finally{btn.disabled=false}});

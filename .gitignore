@@ -1,0 +1,18 @@
+
+# Build files
+target/
+*.class
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+
+/votezy-backend/config/

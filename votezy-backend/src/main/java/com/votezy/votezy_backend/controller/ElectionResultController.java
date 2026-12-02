@@ -10,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/election-results")
-@CrossOrigin(origins = "*")
 public class ElectionResultController {
 
     private final CandidateRepository candidateRepository;
